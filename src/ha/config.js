@@ -64,9 +64,9 @@ if (!token) missing.push('HA_ACCESS_TOKEN');
 if (missing.length > 0) {
   const msg = `[Home Assistant] Missing required environment variables: ${missing.join(', ')}.
 Please ensure .env contains VITE_HA_ACCESS_TOKEN (or legacy VITE_HA_TOKEN).
-HA integration will fail.`;
-  console.error(msg);
-  throw new Error(msg);
+Home Assistant integration is disabled; the rest of the app still starts.`;
+  // Do not throw: a missing token must not stop the whole 3D app from booting.
+  console.warn(msg);
 }
 
 // Robustly derive WS URL
@@ -102,6 +102,7 @@ export const haConfig = {
   baseUrl, 
   wsUrl,
   token,
+  enabled: Boolean(token),
   reconnectDelayMs,
   requestTimeoutMs,
 };

@@ -24,6 +24,10 @@ export class HomeAssistantConnector extends BaseConnector {
    * Start connection to Home Assistant via generic layer
    */
   async start() {
+    if (!haConfig.enabled) {
+      console.warn('[HomeAssistant] No access token configured; skipping live connection.');
+      return;
+    }
     console.log('[HomeAssistant] Connecting via src/ha module...');
     try {
       // Start the core streaming (WS connect + Cache init)
