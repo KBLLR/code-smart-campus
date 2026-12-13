@@ -14,6 +14,12 @@ dotenv.config();
 export default defineConfig({
   root: ".",
   server: {
+    // Core-X launcher (core-x/config/launcher.catalog.json, target "smart-campus")
+    // runs "pnpm run dev" and health-checks http://127.0.0.1:3000.
+    // Override with VITE_DEV_PORT / VITE_DEV_HOST; set BROWSER=none to skip auto-open.
+    host: process.env.VITE_DEV_HOST || "127.0.0.1",
+    port: Number(process.env.VITE_DEV_PORT) || 3000,
+    strictPort: true,
     open: true,
     proxy: {
       // 1. Tier 1 Backend Routes (MLX, Voice, Calendar) -> Port 3001
